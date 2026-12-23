@@ -1,0 +1,1 @@
+Keep generated data in this folder unless includes/config.local.php or VIRTUODIGITAL_STORAGE points elsewhere.

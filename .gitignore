@@ -1,0 +1,10 @@
+/storage/*
+!/storage/.htaccess
+!/storage/.gitkeep
+!/storage/.use-local
+/includes/config.local.php
+/.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store

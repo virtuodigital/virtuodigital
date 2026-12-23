@@ -1,0 +1,8 @@
+<?php
+
+declare(strict_types=1);
+
+// Copy to config.local.php and point storage outside the web root when the host allows it.
+return [
+    'storage' => dirname(__DIR__, 2) . '/virtuodigital-data',
+];

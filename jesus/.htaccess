@@ -1,0 +1,6 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^media/([0-9]+)$ media.php?id=$1 [L,QSA]
+</IfModule>
