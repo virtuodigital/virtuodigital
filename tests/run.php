@@ -69,6 +69,11 @@ $row = $db->one('SELECT password_hash FROM owners WHERE site = :site', ['site' =
 expect(is_array($row) && password_verify('clave-segura-1', (string) $row['password_hash']), 'owner password is stored with password_hash');
 expect(is_array($row) && !str_contains((string) $row['password_hash'], 'clave-segura-1'), 'plain password is not stored');
 
+$data = new SiteData($db);
+$data->saveJoelSetting('hero_role', 'Modelo y actor');
+$data->saveJoelSetting('hero_role', 'Actor');
+expect($data->joelSetting('hero_role') === 'Actor', 'joel settings update without UPSERT');
+
 clearstatcache(true, $dbPath);
 $perms = fileperms($dbPath) & 0777;
 expect($perms === 0600, 'sqlite file permissions are 0600');

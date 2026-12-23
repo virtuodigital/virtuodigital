@@ -59,9 +59,8 @@ final class ImageProcessor
             throw new InvalidArgumentException('No se encontró la imagen.');
         }
 
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
-        $mime = $finfo->file($path);
-        if (!is_string($mime) || !in_array($mime, self::ALLOWED, true)) {
+        $mime = $this->detectMime($path);
+        if ($mime === null || !in_array($mime, self::ALLOWED, true)) {
             throw new InvalidArgumentException('Solo se aceptan imágenes JPEG, PNG, WebP o GIF.');
         }
 
@@ -125,6 +124,24 @@ final class ImageProcessor
                 unlink($path);
             }
         }
+    }
+
+    private function detectMime(string $path): ?string
+    {
+        if (class_exists('finfo')) {
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $mime = $finfo->file($path);
+            if (is_string($mime) && $mime !== '') {
+                return $mime;
+            }
+        }
+
+        $info = @getimagesize($path);
+        if (!is_array($info) || !isset($info['mime']) || !is_string($info['mime'])) {
+            return null;
+        }
+
+        return $info['mime'];
     }
 
     public function pathFor(string $filename): ?string

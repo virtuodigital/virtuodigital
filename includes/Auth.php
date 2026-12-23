@@ -22,6 +22,8 @@ final class Auth
             return;
         }
 
+        $this->ensureSessionSavePath();
+
         $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
         session_name('vd_' . $this->site);
         session_set_cookie_params([
@@ -32,6 +34,31 @@ final class Auth
             'samesite' => 'Lax',
         ]);
         session_start();
+    }
+
+    /**
+     * Some hosts leave session.save_path empty or unwritable.
+     * Keep owner sessions in the private data folder in that case.
+     */
+    private function ensureSessionSavePath(): void
+    {
+        $configured = session_save_path();
+        $path = $configured;
+        if (str_contains($configured, ';')) {
+            $parts = explode(';', $configured);
+            $path = (string) end($parts);
+        }
+
+        if ($path !== '' && is_dir($path) && is_writable($path)) {
+            return;
+        }
+
+        $fallback = storage_dir() . '/sessions';
+        if (!is_dir($fallback) && !mkdir($fallback, 0700, true) && !is_dir($fallback)) {
+            throw new RuntimeException('No se pudo preparar el directorio de sesiones.');
+        }
+        chmod($fallback, 0700);
+        session_save_path($fallback);
     }
 
     public function check(): bool

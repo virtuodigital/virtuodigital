@@ -121,9 +121,21 @@ final class SiteData
 
     public function saveJoelSetting(string $key, string $value): void
     {
+        // Live SQLite is 3.7.17, which does not support UPSERT.
+        $existing = $this->db->one(
+            'SELECT key FROM joel_settings WHERE key = :key',
+            ['key' => $key]
+        );
+        if ($existing === null) {
+            $this->db->run(
+                'INSERT INTO joel_settings (key, value) VALUES (:key, :value)',
+                ['key' => $key, 'value' => $value]
+            );
+            return;
+        }
+
         $this->db->run(
-            'INSERT INTO joel_settings (key, value) VALUES (:key, :value)
-             ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+            'UPDATE joel_settings SET value = :value WHERE key = :key',
             ['key' => $key, 'value' => $value]
         );
     }
