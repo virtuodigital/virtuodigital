@@ -80,14 +80,14 @@ function seed_joel(Database $db, SiteData $data, string $siteRoot): void
         'hero_kicker' => 'Book profesional',
         'hero_title' => 'Joel',
         'hero_role' => 'Modelo y actor',
-        'hero_intro' => 'Portafolio de muestra para directores de casting y agencias. Retratos, moda editorial y presencia escénica, siempre en un tono profesional.',
+        'hero_intro' => 'Book para directores de casting y agencias. Retratos, moda editorial y presencia frente a cámara, en un tono profesional.',
         'about_title' => 'Presentación',
-        'about_body' => 'Joel trabaja frente a cámara y en escena. Este book reúne sesiones de muestra: retrato de agencia, moda de catálogo y trabajo actoral. El material real se actualiza desde el panel privado.',
+        'about_body' => 'Joel trabaja como modelo y actor. Este book reúne sesiones de su portafolio público: editorial al atardecer, sastrería urbana, retrato a la hora dorada y blanco y negro.',
         'experience_intro' => 'Experiencia de muestra para reclutadores de talento. Cada crédito puede editarse, ordenarse u ocultarse desde el panel.',
         'contact_label' => 'Contacto para casting',
         'contact_value' => 'Solicita el book actualizado a través de su representación.',
-        'footer_note' => 'Material de muestra. Las fotografías de este sitio son imágenes generadas para el portafolio de demostración.',
-        'stats_height' => '1.82 m',
+        'footer_note' => 'Book profesional de Joel. Las fotografías pueden actualizarse desde el panel privado.',
+        'stats_height' => '1.71 m',
         'stats_eyes' => 'Café',
         'stats_hair' => 'Castaño oscuro',
         'stats_base' => 'México',
@@ -97,9 +97,10 @@ function seed_joel(Database $db, SiteData $data, string $siteRoot): void
     }
 
     $shoots = [
-        ['Retrato de agencia', 'Headshot y retrato de estudio para casting.', '2026'],
-        ['Catálogo y editorial', 'Moda de sastre y looks de día, pensados para book comercial.', '2026'],
-        ['Escena y comercial', 'Presencia actoral y lifestyle profesional.', '2025'],
+        ['Atardecer en La Paz', 'Sesión editorial junto al mar, con luz de atardecer.', '2026'],
+        ['Sastrería urbana', 'Looks de calle y sastre, fotografiados en locación.', '2026'],
+        ['Hora dorada', 'Retratos de moda con luz cálida.', '2026'],
+        ['Blanco y negro', 'Serie de portafolio en blanco y negro.', '2026'],
     ];
     $shootIds = [];
     $order = 1;
@@ -114,12 +115,15 @@ function seed_joel(Database $db, SiteData $data, string $siteRoot): void
     }
 
     $photos = [
-        ['joel-retrato.jpg', 'Retrato de estudio', 0],
-        ['joel-teatro.jpg', 'Retrato escénico', 0],
-        ['joel-traje.jpg', 'Traje de catálogo', 1],
-        ['joel-lino.jpg', 'Look de lino', 1],
-        ['joel-abrigo.jpg', 'Abrigo editorial', 1],
-        ['joel-guion.jpg', 'Lectura de guion', 2],
+        ['instagram/atardecer-01.webp', 'Atardecer junto al mar', 0],
+        ['instagram/atardecer-02.webp', 'Mirada al horizonte', 0],
+        ['instagram/atardecer-03.webp', 'Banca y luz cálida', 0],
+        ['instagram/urbano-01.webp', 'Chamarra verde', 1],
+        ['instagram/urbano-02.webp', 'Sentado frente al mural', 1],
+        ['instagram/dorado-01.webp', 'Retrato con lentes', 2],
+        ['instagram/dorado-02.webp', 'Perfil a la hora dorada', 2],
+        ['instagram/bn-01.webp', 'Retrato en blanco y negro', 3],
+        ['instagram/bn-02.webp', 'Espejo en blanco y negro', 3],
     ];
 
     $processor = new ImageProcessor(uploads_dir('joel'));

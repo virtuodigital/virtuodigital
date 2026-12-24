@@ -30,7 +30,7 @@ php bin/setup.php
 php -S 127.0.0.1:8080 router.php
 ```
 
-`bin/setup.php` crea la base, carga imágenes de muestra y define las contraseñas de los paneles. Si no pasas `JESUS_OWNER_PASSWORD` y `JOEL_OWNER_PASSWORD`, el script genera contraseñas y las muestra una sola vez. No se guardan en el repositorio.
+`bin/setup.php` crea la base, carga las fotos iniciales y define las contraseñas de los paneles. Las fotos de Jesús siguen siendo imágenes de muestra. El book de Joel usa fotos públicas de su portafolio. Si no pasas `JESUS_OWNER_PASSWORD` y `JOEL_OWNER_PASSWORD`, el script genera contraseñas y las muestra una sola vez. No se guardan en el repositorio.
 
 Para definirlas tú:
 
