@@ -304,8 +304,8 @@ h2 {
         grid-template-rows: minmax(46vh, 1.6fr) repeat(4, minmax(0, 1fr));
         gap: 0.45rem;
         padding: 0;
-        transform: scale(1.06);
-        transform-origin: center top;
+        transform: scale(1.42);
+        transform-origin: center 18%;
     }
     .hero-tile.is-hero {
         order: -1;

@@ -30,7 +30,7 @@ const shade = document.querySelector('[data-hero-shade]');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function heroScaleStart() {
-    return window.matchMedia('(max-width: 799px)').matches ? 1.06 : 1.72;
+    return window.matchMedia('(max-width: 799px)').matches ? 1.42 : 1.72;
 }
 
 function updateHeroScroll() {
