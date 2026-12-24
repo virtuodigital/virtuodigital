@@ -299,19 +299,38 @@ h2 {
 @media (max-width: 799px) {
     .hero-track { height: 175vh; }
     .hero-grid {
-        inset: 3.6rem 0.45rem 0.45rem;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: minmax(46vh, 1.6fr) repeat(4, minmax(0, 1fr));
-        gap: 0.45rem;
+        inset: 0;
+        display: block;
+        gap: 0;
         padding: 0;
-        transform: scale(1.42);
+        transform: scale(1.12);
         transform-origin: center 18%;
     }
-    .hero-tile.is-hero {
-        order: -1;
-        grid-column: 1 / -1;
+    .hero-tile:not(.is-hero),
+    .hero-tile.is-empty {
+        display: none;
     }
-    .hero-copy { padding-top: 4.6rem; }
+    .hero-tile.is-hero {
+        position: absolute;
+        inset: 0;
+        border-radius: 0;
+    }
+    .hero-tile.is-hero img { object-position: center 16%; }
+    .hero-shade {
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.42) 0%,
+            rgba(0, 0, 0, 0.58) 42%,
+            rgba(0, 0, 0, 0.5) 100%
+        );
+    }
+    .hero-copy { padding: 5.2rem 1.1rem 2.4rem; }
+    .hero-copy h1,
+    .hero-copy .role,
+    .hero-copy .intro,
+    .hero-copy .kicker {
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72);
+    }
     h1 { font-size: clamp(3rem, 16vw, 4.4rem); }
     .intro { font-size: 0.98rem; }
     .site-header { padding-inline: 0.9rem; }
