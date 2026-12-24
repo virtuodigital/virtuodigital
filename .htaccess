@@ -1,0 +1,10 @@
+# Used only when this repository folder is the Apache document root.
+# Do not copy this file over an existing site .htaccess.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(includes|storage|bin|db|tests|seed)/ - [F,L]
+    RewriteRule ^(jesus|joel)/media/([0-9]+)$ $1/media.php?id=$2 [L,QSA]
+</IfModule>
