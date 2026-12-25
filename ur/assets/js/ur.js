@@ -1,0 +1,97 @@
+const STORAGE_LANG = 'virtuodigital-ur-lang';
+const STORAGE_THEME = 'virtuodigital-ur-theme';
+
+/** @type {Record<string, Record<string, string>>} */
+const copy = window.UR_COPY ?? {};
+
+function resolveTheme() {
+    const stored = localStorage.getItem(STORAGE_THEME);
+    if (stored === 'light' || stored === 'dark') {
+        return stored;
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function resolveLang() {
+    const stored = localStorage.getItem(STORAGE_LANG);
+    return stored === 'en' || stored === 'es' ? stored : 'es';
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(STORAGE_THEME, theme);
+    document.querySelectorAll('[data-set-theme]').forEach((button) => {
+        if (!(button instanceof HTMLButtonElement)) {
+            return;
+        }
+        const active = button.getAttribute('data-set-theme') === theme;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+}
+
+function applyLang(lang) {
+    const strings = copy[lang];
+    if (!strings) {
+        return;
+    }
+
+    document.documentElement.lang = lang;
+    localStorage.setItem(STORAGE_LANG, lang);
+
+    if (strings.meta_title) {
+        document.title = strings.meta_title;
+    }
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta instanceof HTMLMetaElement && strings.meta_description) {
+        meta.content = strings.meta_description;
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+        const key = node.getAttribute('data-i18n');
+        if (!key || !(key in strings)) {
+            return;
+        }
+        node.textContent = strings[key];
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach((node) => {
+        const key = node.getAttribute('data-i18n-alt');
+        if (!(node instanceof HTMLElement) || !key || !(key in strings)) {
+            return;
+        }
+        if (node instanceof HTMLImageElement) {
+            node.alt = strings[key];
+        }
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach((button) => {
+        if (!(button instanceof HTMLButtonElement)) {
+            return;
+        }
+        const active = button.getAttribute('data-set-lang') === lang;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+}
+
+document.querySelectorAll('[data-set-lang]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const lang = button.getAttribute('data-set-lang');
+        if (lang === 'es' || lang === 'en') {
+            applyLang(lang);
+        }
+    });
+});
+
+document.querySelectorAll('[data-set-theme]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const theme = button.getAttribute('data-set-theme');
+        if (theme === 'light' || theme === 'dark') {
+            applyTheme(theme);
+        }
+    });
+});
+
+applyTheme(resolveTheme());
+applyLang(resolveLang());
