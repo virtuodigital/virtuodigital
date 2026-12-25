@@ -332,6 +332,10 @@ html[data-theme="dark"] .pill.is-active {
     padding-left: 1.25rem;
 }
 
+html[lang="en"] .rule-list li[data-i18n="move_li3"] {
+    display: none;
+}
+
 .rule-list li {
     margin-bottom: 0.45rem;
 }
