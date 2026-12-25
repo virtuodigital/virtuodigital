@@ -61,60 +61,6 @@ $metaDescKey = 'meta_description';
             <p data-i18n="board_p2"><?= e($t('es', 'board_p2')) ?></p>
             <p data-i18n="board_p3"><?= e($t('es', 'board_p3')) ?></p>
 
-            <figure class="board-diagram">
-                <h3 class="diagram-title" data-i18n="diagram_title"><?= e($t('es', 'diagram_title')) ?></h3>
-                <div class="diagram-wrap">
-                <svg viewBox="0 0 520 340" role="img" aria-labelledby="diagram-title-svg" preserveAspectRatio="xMidYMid meet">
-                    <title id="diagram-title-svg">Royal Game of Ur path</title>
-                    <defs>
-                        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                            <path d="M0,0 L8,4 L0,8 z" fill="currentColor"/>
-                        </marker>
-                    </defs>
-                    <g class="svg-board">
-                        <!-- Top arm (player A far / exit) 13-16 -->
-                        <g transform="translate(120,24)">
-                            <rect class="sq exit" x="0" y="0" width="44" height="44" rx="4"/><text x="22" y="28" text-anchor="middle">13</text>
-                            <rect class="sq rosette exit" x="52" y="0" width="44" height="44" rx="4"/><text x="74" y="24" text-anchor="middle">✿</text><text x="74" y="38" text-anchor="middle" font-size="9">14</text>
-                            <rect class="sq" x="104" y="0" width="44" height="44" rx="4"/><text x="126" y="28" text-anchor="middle">15</text>
-                            <rect class="sq" x="156" y="0" width="44" height="44" rx="4"/><text x="178" y="28" text-anchor="middle">16</text>
-                        </g>
-                        <!-- Middle shared 5-12 -->
-                        <g transform="translate(24,120)">
-                            <rect class="sq shared" x="0" y="0" width="44" height="44" rx="4"/><text x="22" y="28" text-anchor="middle">5</text>
-                            <rect class="sq shared" x="52" y="0" width="44" height="44" rx="4"/><text x="74" y="28" text-anchor="middle">6</text>
-                            <rect class="sq shared" x="104" y="0" width="44" height="44" rx="4"/><text x="126" y="28" text-anchor="middle">7</text>
-                            <rect class="sq shared rosette" x="156" y="0" width="44" height="44" rx="4"/><text x="178" y="24" text-anchor="middle">✿</text><text x="178" y="38" text-anchor="middle" font-size="9">8</text>
-                            <rect class="sq shared" x="208" y="0" width="44" height="44" rx="4"/><text x="230" y="28" text-anchor="middle">9</text>
-                            <rect class="sq shared" x="260" y="0" width="44" height="44" rx="4"/><text x="282" y="28" text-anchor="middle">10</text>
-                            <rect class="sq shared" x="312" y="0" width="44" height="44" rx="4"/><text x="334" y="28" text-anchor="middle">11</text>
-                            <rect class="sq shared" x="364" y="0" width="44" height="44" rx="4"/><text x="386" y="28" text-anchor="middle">12</text>
-                        </g>
-                        <!-- Bottom arm (player A entry) 1-4 -->
-                        <g transform="translate(120,216)">
-                            <rect class="sq entry" x="0" y="0" width="44" height="44" rx="4"/><text x="22" y="28" text-anchor="middle">1</text>
-                            <rect class="sq entry" x="52" y="0" width="44" height="44" rx="4"/><text x="74" y="28" text-anchor="middle">2</text>
-                            <rect class="sq entry" x="104" y="0" width="44" height="44" rx="4"/><text x="126" y="28" text-anchor="middle">3</text>
-                            <rect class="sq entry rosette" x="156" y="0" width="44" height="44" rx="4"/><text x="178" y="24" text-anchor="middle">✿</text><text x="178" y="38" text-anchor="middle" font-size="9">4</text>
-                        </g>
-                        <!-- Path arrows for player A -->
-                        <path class="path-arrow" d="M 142 260 H 298" marker-end="url(#arrow)"/>
-                        <path class="path-arrow" d="M 320 238 V 142" marker-end="url(#arrow)"/>
-                        <path class="path-arrow" d="M 298 142 H 48" marker-end="url(#arrow)"/>
-                        <path class="path-arrow" d="M 48 142 V 238" marker-end="url(#arrow)"/>
-                        <path class="path-arrow" d="M 142 96 H 298" marker-end="url(#arrow)"/>
-                    </g>
-                </svg>
-                </div>
-                <ul class="diagram-legend">
-                    <li><span class="swatch entry"></span> <span data-i18n="diagram_legend_entry"><?= e($t('es', 'diagram_legend_entry')) ?></span></li>
-                    <li><span class="swatch shared"></span> <span data-i18n="diagram_legend_shared"><?= e($t('es', 'diagram_legend_shared')) ?></span></li>
-                    <li><span class="swatch rosette"></span> <span data-i18n="diagram_legend_rosette"><?= e($t('es', 'diagram_legend_rosette')) ?></span></li>
-                    <li><span class="swatch exit"></span> <span data-i18n="diagram_legend_exit"><?= e($t('es', 'diagram_legend_exit')) ?></span></li>
-                </ul>
-                <figcaption data-i18n="diagram_caption"><?= e($t('es', 'diagram_caption')) ?></figcaption>
-            </figure>
-
             <figure class="sketch-figure">
                 <img src="<?= e($sketch('path-numbered.jpg')) ?>" width="1024" height="672" loading="lazy" decoding="async" data-i18n-alt="sketch_path_alt">
                 <figcaption>
