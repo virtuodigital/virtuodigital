@@ -107,7 +107,7 @@ return [
         'dice_h2' => 'Roll and movement',
         'dice_p1' => 'Roll all four pyramid dice. Count marked corners facing up, from 0 to 4. A 0 ends the turn.',
         'dice_p2' => 'A roll of 1–4 moves one piece forward by that exact number of squares.',
-        'dice_p3' => 'You may bring a new piece onto the board or move a piece already in play. A new piece does not need a 4. The roll names the square where the new piece lands, if that square is not occupied by one of your own pieces.',
+        'dice_p3' => 'You may bring a new piece onto the board or move a piece already in play. The roll names the square where the new piece lands, if that square is not occupied by one of your own pieces.',
         'move_h2' => 'Occupied squares and blocks',
         'move_li1' => 'You cannot land on a square already occupied by one of your own pieces.',
         'move_li2' => 'If no piece can use the roll (blocked or not enough squares left), you lose that turn’s move.',
