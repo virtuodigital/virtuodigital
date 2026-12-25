@@ -519,9 +519,8 @@ html[data-theme="dark"] .pill.is-active {
 }
 
 .hist-figure--portrait img {
-    max-height: 28rem;
-    object-fit: cover;
-    object-position: top center;
+    width: min(100%, 28rem);
+    margin-inline: auto;
 }
 
 .hist-figure figcaption {
@@ -533,21 +532,6 @@ html[data-theme="dark"] .pill.is-active {
     margin: 0.5rem 0 0;
     font-size: 0.78rem;
     color: var(--muted);
-}
-
-.hist-figure--rotated {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    padding: 0.75rem;
-}
-
-.hist-figure--rotated img {
-    transform: rotate(90deg);
-    width: auto;
-    max-height: min(72vw, 24rem);
-    max-width: 100%;
 }
 
 .no-photo {
