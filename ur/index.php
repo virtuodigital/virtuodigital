@@ -145,13 +145,6 @@ $metaDescKey = 'meta_description';
             <p data-i18n="dice_p2"><?= e($t('es', 'dice_p2')) ?></p>
             <p data-i18n="dice_p3"><?= e($t('es', 'dice_p3')) ?></p>
 
-            <figure class="sketch-figure">
-                <img src="<?= e($sketch('enter.jpg')) ?>" width="1024" height="768" loading="lazy" decoding="async" data-i18n-alt="sketch_enter_alt">
-                <figcaption>
-                    <p data-i18n="sketch_enter"><?= e($t('es', 'sketch_enter')) ?></p>
-                </figcaption>
-            </figure>
-
             <h2 data-i18n="move_h2"><?= e($t('es', 'move_h2')) ?></h2>
             <ul class="rule-list">
                 <li data-i18n="move_li1"><?= e($t('es', 'move_li1')) ?></li>
@@ -159,6 +152,12 @@ $metaDescKey = 'meta_description';
                 <li data-i18n="move_li3"><?= e($t('es', 'move_li3')) ?></li>
                 <li data-i18n="move_li4"><?= e($t('es', 'move_li4')) ?></li>
             </ul>
+            <figure class="sketch-figure">
+                <img src="<?= e($sketch('enter.jpg')) ?>" width="1024" height="768" loading="lazy" decoding="async" data-i18n-alt="sketch_move_alt">
+                <figcaption>
+                    <p data-i18n="sketch_move"><?= e($t('es', 'sketch_move')) ?></p>
+                </figcaption>
+            </figure>
 
             <h2 data-i18n="rosette_h2"><?= e($t('es', 'rosette_h2')) ?></h2>
             <ul class="rule-list">
