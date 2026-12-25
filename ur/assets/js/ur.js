@@ -78,6 +78,22 @@ function applyLang(lang) {
         meta.content = strings.meta_description;
     }
 
+    document.querySelectorAll('meta[data-share-key]').forEach((node) => {
+        if (!(node instanceof HTMLMetaElement)) {
+            return;
+        }
+        const key = node.getAttribute('data-share-key');
+        if (!key || !(key in strings)) {
+            return;
+        }
+        node.content = strings[key];
+    });
+
+    const ogLocale = document.querySelector('meta[data-share-locale]');
+    if (ogLocale instanceof HTMLMetaElement) {
+        ogLocale.content = lang === 'en' ? 'en_US' : 'es_ES';
+    }
+
     document.querySelectorAll('[data-i18n]').forEach((node) => {
         const key = node.getAttribute('data-i18n');
         if (!key || !(key in strings)) {

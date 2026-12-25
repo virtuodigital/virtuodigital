@@ -16,6 +16,8 @@ $t = static fn(string $l, string $key): string => $copy[$l][$key] ?? '';
 $urRoot = '/ur';
 $metaTitleKey = 'meta_title';
 $metaDescKey = 'meta_description';
+$sharePath = '/ur/historia/';
+$shareImagePath = '/ur/assets/img/history/board-british-museum-babelstone-cc0.jpg';
 
 $img = static fn(string $file): string => $urRoot . '/assets/img/history/' . $file;
 ?>

@@ -14,12 +14,32 @@ if (!defined('UR_PAGE')) {
 /** @var string $urRoot */
 
 $urRoot = $urRoot ?? '/ur';
+$shareBase = 'https://virtuodigital.com';
+$sharePath = $sharePath ?? '/ur/';
+$shareImagePath = $shareImagePath ?? '/ur/assets/img/hero.jpg';
+$shareCanonical = $shareBase . $sharePath;
+$shareImage = $shareBase . $shareImagePath;
+$shareTitle = $t($lang, $metaTitleKey);
+$shareDescription = $t($lang, $metaDescKey);
 ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($t($lang, $metaTitleKey)) ?></title>
-    <meta name="description" content="<?= e($t($lang, $metaDescKey)) ?>">
+    <title><?= e($shareTitle) ?></title>
+    <meta name="description" content="<?= e($shareDescription) ?>">
     <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="<?= e($shareCanonical) ?>">
+    <meta property="og:title" content="<?= e($shareTitle) ?>" data-share-key="meta_title">
+    <meta property="og:description" content="<?= e($shareDescription) ?>" data-share-key="meta_description">
+    <meta property="og:url" content="<?= e($shareCanonical) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="<?= e($shareImage) ?>">
+    <meta property="og:locale" content="es_ES" data-share-locale>
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:site_name" content="Virtuodigital">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($shareTitle) ?>" data-share-key="meta_title">
+    <meta name="twitter:description" content="<?= e($shareDescription) ?>" data-share-key="meta_description">
+    <meta name="twitter:image" content="<?= e($shareImage) ?>">
     <link rel="stylesheet" href="<?= e($urRoot) ?>/assets/css/ur.css">
     <script>
         (function () {

@@ -18,6 +18,8 @@ $urRoot = '/ur';
 $sketch = static fn(string $file): string => $urRoot . '/assets/img/sketches/' . $file;
 $metaTitleKey = 'meta_title';
 $metaDescKey = 'meta_description';
+$sharePath = '/ur/';
+$shareImagePath = '/ur/assets/img/hero.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
