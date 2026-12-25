@@ -39,6 +39,8 @@ html[data-theme="dark"] {
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 body {
@@ -47,6 +49,15 @@ body {
     color: var(--ink);
     font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
     line-height: 1.65;
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+    height: auto;
 }
 
 .skip {
@@ -65,20 +76,33 @@ body {
     box-shadow: 0 4px 20px var(--shadow);
 }
 
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
 .site-header,
 .content,
 .site-footer {
-    width: min(720px, calc(100% - 2rem));
+    width: 100%;
+    max-width: 720px;
     margin-inline: auto;
+    padding-inline: clamp(0.85rem, 4vw, 1.25rem);
 }
 
 .header-top {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
     padding-top: 2rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.brand {
+    min-width: 0;
 }
 
 .kicker {
@@ -99,8 +123,11 @@ h1 {
 
 .prefs-toolbar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.85rem;
+    width: 100%;
+    min-width: 0;
 }
 
 .pref-group {
@@ -108,6 +135,7 @@ h1 {
     padding: 0;
     border: 0;
     min-width: 0;
+    width: 100%;
 }
 
 .pref-group legend {
@@ -156,13 +184,15 @@ html[data-theme="dark"] .pill.is-active {
     overflow: hidden;
     border: 1px solid var(--line);
     box-shadow: 0 12px 40px var(--shadow);
+    width: 100%;
+    min-width: 0;
 }
 
 .hero img {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
-    vertical-align: middle;
 }
 
 .hero figcaption {
@@ -189,6 +219,7 @@ html[data-theme="dark"] .pill.is-active {
     margin: 1.5rem 0 0;
     font-size: 1.08rem;
     color: var(--muted);
+    overflow-wrap: anywhere;
 }
 
 .toc {
@@ -248,10 +279,19 @@ html[data-theme="dark"] .pill.is-active {
 
 .board-diagram {
     margin: 1.5rem 0;
-    padding: 1.25rem;
+    padding: 1rem;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.diagram-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    margin: 0 auto;
 }
 
 .diagram-title {
@@ -263,9 +303,19 @@ html[data-theme="dark"] .pill.is-active {
 .board-diagram svg {
     display: block;
     width: 100%;
-    max-width: 520px;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
     margin-inline: auto;
     color: var(--ink);
+}
+
+.rule-section p,
+.rule-list li,
+.board-diagram > figcaption,
+.sketch-caption,
+.hero figcaption p {
+    overflow-wrap: anywhere;
 }
 
 .svg-board .sq {
@@ -391,17 +441,14 @@ html[data-theme="dark"] .pill.is-active {
     font-size: 0.8rem;
 }
 
-@media (max-width: 480px) {
-    .header-top {
-        flex-direction: column;
-    }
-
-    .prefs-toolbar {
-        width: 100%;
+@media (max-width: 639px) {
+    .kicker {
+        letter-spacing: 0.14em;
     }
 
     .hero figcaption {
         position: relative;
+        inset: auto;
         background: var(--surface);
         color: var(--muted);
         padding: 1rem;
@@ -409,5 +456,34 @@ html[data-theme="dark"] .pill.is-active {
 
     .hero .note {
         color: var(--muted);
+        opacity: 1;
+    }
+
+    .board-diagram {
+        padding: 0.85rem;
+    }
+
+    .diagram-legend {
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+}
+
+@media (min-width: 640px) {
+    .header-top {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .prefs-toolbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    .pref-group {
+        width: auto;
     }
 }

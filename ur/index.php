@@ -93,7 +93,8 @@ $langs = ['es', 'en'];
 
             <figure class="board-diagram">
                 <h3 class="diagram-title" data-i18n="diagram_title"><?= e($t('es', 'diagram_title')) ?></h3>
-                <svg viewBox="0 0 520 340" role="img" aria-labelledby="diagram-title-svg">
+                <div class="diagram-wrap">
+                <svg viewBox="0 0 520 340" role="img" aria-labelledby="diagram-title-svg" preserveAspectRatio="xMidYMid meet">
                     <title id="diagram-title-svg">Royal Game of Ur path</title>
                     <defs>
                         <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
@@ -134,6 +135,7 @@ $langs = ['es', 'en'];
                         <path class="path-arrow" d="M 142 96 H 298" marker-end="url(#arrow)"/>
                     </g>
                 </svg>
+                </div>
                 <ul class="diagram-legend">
                     <li><span class="swatch entry"></span> <span data-i18n="diagram_legend_entry"><?= e($t('es', 'diagram_legend_entry')) ?></span></li>
                     <li><span class="swatch shared"></span> <span data-i18n="diagram_legend_shared"><?= e($t('es', 'diagram_legend_shared')) ?></span></li>
