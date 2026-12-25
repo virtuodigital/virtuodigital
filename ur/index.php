@@ -15,6 +15,7 @@ $t = static fn(string $lang, string $key): string => $copy[$lang][$key] ?? '';
 
 $lang = 'es';
 $urRoot = '/ur';
+$sketch = static fn(string $file): string => $urRoot . '/assets/img/sketches/' . $file;
 $metaTitleKey = 'meta_title';
 $metaDescKey = 'meta_description';
 ?>
@@ -113,6 +114,13 @@ $metaDescKey = 'meta_description';
                 </ul>
                 <figcaption data-i18n="diagram_caption"><?= e($t('es', 'diagram_caption')) ?></figcaption>
             </figure>
+
+            <figure class="sketch-figure">
+                <img src="<?= e($sketch('path-numbered.jpg')) ?>" width="1024" height="672" loading="lazy" decoding="async" data-i18n-alt="sketch_path_alt">
+                <figcaption>
+                    <p data-i18n="sketch_path"><?= e($t('es', 'sketch_path')) ?></p>
+                </figcaption>
+            </figure>
         </section>
 
         <section id="preparacion" class="rule-section">
@@ -123,10 +131,12 @@ $metaDescKey = 'meta_description';
                 <li data-i18n="setup_li3"><?= e($t('es', 'setup_li3')) ?></li>
                 <li data-i18n="setup_li4"><?= e($t('es', 'setup_li4')) ?></li>
             </ul>
-            <aside class="sketch-slot" aria-label="Boceto">
-                <div class="sketch-frame" role="img" aria-hidden="true"></div>
-                <p class="sketch-caption" data-i18n="sketch_enter"><?= e($t('es', 'sketch_enter')) ?></p>
-            </aside>
+            <figure class="sketch-figure">
+                <img src="<?= e($sketch('setup.jpg')) ?>" width="1024" height="697" loading="lazy" decoding="async" data-i18n-alt="sketch_setup_alt">
+                <figcaption>
+                    <p data-i18n="sketch_setup"><?= e($t('es', 'sketch_setup')) ?></p>
+                </figcaption>
+            </figure>
         </section>
 
         <section id="jugar" class="rule-section">
@@ -134,6 +144,13 @@ $metaDescKey = 'meta_description';
             <p data-i18n="dice_p1"><?= e($t('es', 'dice_p1')) ?></p>
             <p data-i18n="dice_p2"><?= e($t('es', 'dice_p2')) ?></p>
             <p data-i18n="dice_p3"><?= e($t('es', 'dice_p3')) ?></p>
+
+            <figure class="sketch-figure">
+                <img src="<?= e($sketch('enter.jpg')) ?>" width="1024" height="768" loading="lazy" decoding="async" data-i18n-alt="sketch_enter_alt">
+                <figcaption>
+                    <p data-i18n="sketch_enter"><?= e($t('es', 'sketch_enter')) ?></p>
+                </figcaption>
+            </figure>
 
             <h2 data-i18n="move_h2"><?= e($t('es', 'move_h2')) ?></h2>
             <ul class="rule-list">
@@ -149,26 +166,32 @@ $metaDescKey = 'meta_description';
                 <li data-i18n="rosette_li2"><?= e($t('es', 'rosette_li2')) ?></li>
                 <li data-i18n="rosette_li3"><?= e($t('es', 'rosette_li3')) ?></li>
             </ul>
-            <aside class="sketch-slot" aria-label="Boceto">
-                <div class="sketch-frame" role="img" aria-hidden="true"></div>
-                <p class="sketch-caption" data-i18n="sketch_rosette"><?= e($t('es', 'sketch_rosette')) ?></p>
-            </aside>
+            <figure class="sketch-figure">
+                <img src="<?= e($sketch('rosette.jpg')) ?>" width="1024" height="650" loading="lazy" decoding="async" data-i18n-alt="sketch_rosette_alt">
+                <figcaption>
+                    <p data-i18n="sketch_rosette"><?= e($t('es', 'sketch_rosette')) ?></p>
+                </figcaption>
+            </figure>
 
             <h2 data-i18n="capture_h2"><?= e($t('es', 'capture_h2')) ?></h2>
             <p data-i18n="capture_p1"><?= e($t('es', 'capture_p1')) ?></p>
             <p data-i18n="capture_p2"><?= e($t('es', 'capture_p2')) ?></p>
-            <aside class="sketch-slot" aria-label="Boceto">
-                <div class="sketch-frame" role="img" aria-hidden="true"></div>
-                <p class="sketch-caption" data-i18n="sketch_capture"><?= e($t('es', 'sketch_capture')) ?></p>
-            </aside>
+            <figure class="sketch-figure">
+                <img src="<?= e($sketch('capture.jpg')) ?>" width="1024" height="668" loading="lazy" decoding="async" data-i18n-alt="sketch_capture_alt">
+                <figcaption>
+                    <p data-i18n="sketch_capture"><?= e($t('es', 'sketch_capture')) ?></p>
+                </figcaption>
+            </figure>
 
             <h2 data-i18n="bear_h2"><?= e($t('es', 'bear_h2')) ?></h2>
             <p data-i18n="bear_p1"><?= e($t('es', 'bear_p1')) ?></p>
             <p data-i18n="bear_p2"><?= e($t('es', 'bear_p2')) ?></p>
-            <aside class="sketch-slot" aria-label="Boceto">
-                <div class="sketch-frame" role="img" aria-hidden="true"></div>
-                <p class="sketch-caption" data-i18n="sketch_bear"><?= e($t('es', 'sketch_bear')) ?></p>
-            </aside>
+            <figure class="sketch-figure">
+                <img src="<?= e($sketch('bear-off.jpg')) ?>" width="1024" height="708" loading="lazy" decoding="async" data-i18n-alt="sketch_bear_alt">
+                <figcaption>
+                    <p data-i18n="sketch_bear"><?= e($t('es', 'sketch_bear')) ?></p>
+                </figcaption>
+            </figure>
         </section>
 
         <section id="ganar" class="rule-section">
