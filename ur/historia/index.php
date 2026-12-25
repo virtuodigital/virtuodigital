@@ -54,12 +54,8 @@ $img = static fn(string $file): string => $urRoot . '/assets/img/history/' . $fi
             <p data-i18n="found_p2"><?= e($t($lang, 'found_p2')) ?></p>
 
             <div class="hist-aside">
-                <h3 data-i18n="no_excavation_title"><?= e($t($lang, 'no_excavation_title')) ?></h3>
-                <p data-i18n="no_excavation_p"><?= e($t($lang, 'no_excavation_p')) ?></p>
-            </div>
-            <div class="hist-aside">
-                <h3 data-i18n="no_cemetery_title"><?= e($t($lang, 'no_cemetery_title')) ?></h3>
-                <p data-i18n="no_cemetery_p"><?= e($t($lang, 'no_cemetery_p')) ?></p>
+                <h3 data-i18n="situate_h2"><?= e($t($lang, 'situate_h2')) ?></h3>
+                <p data-i18n="situate_p"><?= e($t($lang, 'situate_p')) ?></p>
             </div>
 
             <figure class="hist-figure">
