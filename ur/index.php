@@ -96,7 +96,6 @@ $metaDescKey = 'meta_description';
                 <li data-i18n="move_li1"><?= e($t('es', 'move_li1')) ?></li>
                 <li data-i18n="move_li2"><?= e($t('es', 'move_li2')) ?></li>
                 <li data-i18n="move_li3"><?= e($t('es', 'move_li3')) ?></li>
-                <li data-i18n="move_li4"><?= e($t('es', 'move_li4')) ?></li>
             </ul>
             <figure class="sketch-figure">
                 <img src="<?= e($sketch('enter.jpg')) ?>" width="1024" height="768" loading="lazy" decoding="async" data-i18n-alt="sketch_move_alt">
