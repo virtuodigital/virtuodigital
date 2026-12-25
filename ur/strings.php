@@ -41,7 +41,7 @@ return [
         'dice_h2' => 'Tirada y movimiento',
         'dice_p1' => 'Lancen los cuatro dados y cuenten cuántas esquinas marcadas quedan hacia arriba: de 0 a 4. Un 0 termina el turno.',
         'dice_p2' => 'Con 1, 2, 3 o 4 mueven una sola ficha hacia adelante exactamente ese número de casillas.',
-        'dice_p3' => 'Pueden meter una ficha nueva en el tablero o mover una que ya esté en juego. Una ficha nueva no necesita un 4: la tirada indica la casilla donde cae la ficha nueva, si esa casilla no está ocupada por una ficha propia.',
+        'dice_p3' => 'Pueden meter una ficha nueva en el tablero o mover una que ya esté en juego. La tirada indica la casilla donde cae la ficha nueva, si esa casilla no está ocupada por una ficha propia.',
         'move_h2' => 'Casillas ocupadas y bloqueos',
         'move_li1' => 'No pueden terminar en una casilla que ya ocupe otra ficha suya.',
         'move_li2' => 'Si la tirada no sirve para ninguna ficha (por bloqueo o por falta de casillas), pierden el avance ese turno.',
