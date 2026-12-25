@@ -91,7 +91,6 @@ $langs = ['es', 'en'];
             <img src="/ur/assets/img/hero.jpg" width="1600" height="1067" alt="" data-i18n-alt="title">
             <figcaption>
                 <p data-i18n="hero_caption"><?= e($t('es', 'hero_caption')) ?></p>
-                <p class="note" data-i18n="dice_note"><?= e($t('es', 'dice_note')) ?></p>
             </figcaption>
         </figure>
 
