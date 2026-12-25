@@ -538,6 +538,29 @@ html[lang="en"] .rule-list li[data-i18n="move_li3"] {
     color: var(--muted);
 }
 
+.hist-aside {
+    margin: 1.35rem 0;
+}
+
+.hist-aside h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.hist-aside p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.hist-images-about p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
 .no-photo {
     margin: 1rem 0;
     padding: 1rem 1.1rem;

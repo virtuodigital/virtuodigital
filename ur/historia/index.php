@@ -53,14 +53,14 @@ $img = static fn(string $file): string => $urRoot . '/assets/img/history/' . $fi
             <p data-i18n="found_p1"><?= e($t($lang, 'found_p1')) ?></p>
             <p data-i18n="found_p2"><?= e($t($lang, 'found_p2')) ?></p>
 
-            <aside class="no-photo" role="note">
+            <div class="hist-aside">
                 <h3 data-i18n="no_excavation_title"><?= e($t($lang, 'no_excavation_title')) ?></h3>
                 <p data-i18n="no_excavation_p"><?= e($t($lang, 'no_excavation_p')) ?></p>
-            </aside>
-            <aside class="no-photo" role="note">
+            </div>
+            <div class="hist-aside">
                 <h3 data-i18n="no_cemetery_title"><?= e($t($lang, 'no_cemetery_title')) ?></h3>
                 <p data-i18n="no_cemetery_p"><?= e($t($lang, 'no_cemetery_p')) ?></p>
-            </aside>
+            </div>
 
             <figure class="hist-figure">
                 <img src="<?= e($img('ziggurat-of-ur-tla2006-public-domain.jpg')) ?>" alt="" width="1200" height="800" loading="lazy">
@@ -165,6 +165,11 @@ $img = static fn(string $file): string => $urRoot . '/assets/img/history/' . $fi
                     </tbody>
                 </table>
             </div>
+        </section>
+
+        <section class="rule-section hist-images-about" aria-labelledby="images-about-heading">
+            <h2 id="images-about-heading" data-i18n="images_about_h2"><?= e($t($lang, 'images_about_h2')) ?></h2>
+            <p data-i18n="images_about_p"><?= e($t($lang, 'images_about_p')) ?></p>
         </section>
     </main>
 
