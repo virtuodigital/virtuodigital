@@ -70,7 +70,7 @@ $img = static fn(string $file): string => $urRoot . '/assets/img/history/' . $fi
                 </figcaption>
             </figure>
             <figure class="hist-figure">
-                <img src="<?= e($img('ziggurat-of-ur-aziz1005-cc-by-3.jpg')) ?>" alt="" width="1936" height="2592" loading="lazy" decoding="async">
+                <img src="<?= e($img('ziggurat-of-ur-aziz1005-cc-by-3.jpg')) ?>" alt="" width="1936" height="1548" loading="lazy" decoding="async">
                 <figcaption>
                     <p data-i18n="img_zig2_cap"><?= e($t($lang, 'img_zig2_cap')) ?></p>
                     <p class="credit" data-i18n="img_zig2_credit"><?= e($t($lang, 'img_zig2_credit')) ?></p>
