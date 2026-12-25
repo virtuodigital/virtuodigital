@@ -91,7 +91,7 @@ function applyLang(lang) {
 
     const ogLocale = document.querySelector('meta[data-share-locale]');
     if (ogLocale instanceof HTMLMetaElement) {
-        ogLocale.content = lang === 'en' ? 'en_US' : 'es_ES';
+        ogLocale.content = lang === 'en' ? 'en_US' : 'es_MX';
     }
 
     document.querySelectorAll('[data-i18n]').forEach((node) => {

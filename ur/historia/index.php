@@ -18,6 +18,8 @@ $metaTitleKey = 'meta_title';
 $metaDescKey = 'meta_description';
 $sharePath = '/ur/historia/';
 $shareImagePath = '/ur/assets/img/history/board-british-museum-babelstone-cc0.jpg';
+$shareImageWidth = 2716;
+$shareImageHeight = 2164;
 
 $img = static fn(string $file): string => $urRoot . '/assets/img/history/' . $file;
 ?>
