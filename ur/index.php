@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+define('UR_PAGE', true);
+
 require_once dirname(__DIR__) . '/includes/bootstrap.php';
 
 send_security_headers();
@@ -11,33 +13,15 @@ header('Content-Type: text/html; charset=UTF-8');
 $copy = require __DIR__ . '/strings.php';
 $t = static fn(string $lang, string $key): string => $copy[$lang][$key] ?? '';
 
-$langs = ['es', 'en'];
+$lang = 'es';
+$urRoot = '/ur';
+$metaTitleKey = 'meta_title';
+$metaDescKey = 'meta_description';
 ?>
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($t('es', 'meta_title')) ?></title>
-    <meta name="description" content="<?= e($t('es', 'meta_description')) ?>">
-    <meta name="color-scheme" content="light dark">
-    <link rel="stylesheet" href="/ur/assets/css/ur.css">
-    <script>
-        (function () {
-            var kLang = 'virtuodigital-ur-lang';
-            var kTheme = 'virtuodigital-ur-theme';
-            var lang = localStorage.getItem(kLang);
-            var theme = localStorage.getItem(kTheme);
-            if (lang === 'en' || lang === 'es') {
-                document.documentElement.lang = lang;
-            }
-            if (theme === 'light' || theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', theme);
-            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+<?php require __DIR__ . '/partials/head.php'; ?>
 </head>
 <body>
     <a class="skip" href="#contenido" data-i18n="skip"><?= e($t('es', 'skip')) ?></a>
@@ -48,43 +32,7 @@ $langs = ['es', 'en'];
                 <p class="kicker" data-i18n="kicker"><?= e($t('es', 'kicker')) ?></p>
                 <h1 data-i18n="title"><?= e($t('es', 'title')) ?></h1>
             </div>
-            <div class="prefs-menu">
-                <button
-                    type="button"
-                    class="prefs-trigger"
-                    data-prefs-trigger
-                    aria-expanded="false"
-                    aria-controls="ur-prefs-panel"
-                    aria-haspopup="true"
-                    aria-label="<?= e($t('es', 'settings_label')) ?>">
-                    <svg class="prefs-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.63l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.63-.94l-.36-2.53A.484.484 0 0 0 14 2h-3.84c-.24 0-.44.17-.48.41l-.36 2.53c-.59.24-1.13.56-1.63.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.63l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.63l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.53c.05.24.24.41.48.41H14c.24 0 .44-.17.48-.41l.36-2.53c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.63l-2.01-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
-                    </svg>
-                    <span class="visually-hidden" data-i18n="settings_label"><?= e($t('es', 'settings_label')) ?></span>
-                </button>
-                <div
-                    id="ur-prefs-panel"
-                    class="prefs-panel"
-                    role="region"
-                    data-i18n-aria="prefs_panel_label"
-                    aria-label="<?= e($t('es', 'prefs_panel_label')) ?>"
-                    hidden>
-                    <fieldset class="pref-group">
-                        <legend data-i18n="controls_lang"><?= e($t('es', 'controls_lang')) ?></legend>
-                        <div class="pill-group" role="group">
-                            <button type="button" class="pill is-active" data-set-lang="es" aria-pressed="true">ES</button>
-                            <button type="button" class="pill" data-set-lang="en" aria-pressed="false">EN</button>
-                        </div>
-                    </fieldset>
-                    <fieldset class="pref-group">
-                        <legend data-i18n="controls_theme"><?= e($t('es', 'controls_theme')) ?></legend>
-                        <div class="pill-group" role="group">
-                            <button type="button" class="pill" data-set-theme="light" aria-pressed="false" data-i18n="theme_light"><?= e($t('es', 'theme_light')) ?></button>
-                            <button type="button" class="pill" data-set-theme="dark" aria-pressed="false" data-i18n="theme_dark"><?= e($t('es', 'theme_dark')) ?></button>
-                        </div>
-                    </fieldset>
-                </div>
-            </div>
+<?php require __DIR__ . '/partials/prefs.php'; ?>
         </div>
 
         <figure class="hero">
@@ -101,6 +49,7 @@ $langs = ['es', 'en'];
             <a href="#preparacion" data-i18n="nav_setup"><?= e($t('es', 'nav_setup')) ?></a>
             <a href="#jugar" data-i18n="nav_play"><?= e($t('es', 'nav_play')) ?></a>
             <a href="#ganar" data-i18n="nav_win"><?= e($t('es', 'nav_win')) ?></a>
+            <a href="/ur/historia/" data-i18n="nav_history"><?= e($t('es', 'nav_history')) ?></a>
         </nav>
     </header>
 
@@ -231,6 +180,7 @@ $langs = ['es', 'en'];
     <footer class="site-footer">
         <p data-i18n="footer"><?= e($t('es', 'footer')) ?></p>
         <p class="credit" data-i18n="footer_credit"><?= e($t('es', 'footer_credit')) ?></p>
+        <p><a href="/ur/historia/" data-i18n="nav_history"><?= e($t('es', 'nav_history')) ?></a></p>
     </footer>
 
     <script>

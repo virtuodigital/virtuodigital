@@ -14,7 +14,7 @@ declare(strict_types=1);
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $uri = is_string($uri) ? rawurldecode($uri) : '/';
 
-$blocked = ['/includes', '/storage', '/bin', '/db', '/tests', '/seed'];
+$blocked = ['/includes', '/storage', '/bin', '/db', '/tests', '/seed', '/ur/partials'];
 foreach ($blocked as $prefix) {
     if ($uri === $prefix || str_starts_with($uri, $prefix . '/')) {
         http_response_code(403);
